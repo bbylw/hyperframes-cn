@@ -588,16 +588,16 @@ const CONTENT: Record<string, DocContent> = {
         h: "6. 分享正确形态",
         p: "",
         paras: [
-          "| 接收方需要 | 发送 |\n| - | - |\n| 要观看或上传的视频 | 渲染出的 MP4、WebM 或 MOV |\n| 当前项目的浏览器链接 | 已发布的项目 URL |\n| 继续编辑的能力 | 源项目和它的素材 |",
-          "浏览器链接比文件更合适时，发布项目： 该命令上传项目并返回稳定的 URL。匿名首次发布会生成可认领链接。登录时 CLI 会立即拥有项目、更新已有链接，或发布到共享空间。",
-          "用相对路径引用的本地视频海报，例如 `../shared/poster.png`，即使在项目目录外也会被复制进已发布的项目。百分号编码的路径也行，例如 `../shared/poster%20art.svg` 对应 `poster art.svg`，或 `../shared/%E5%B0%81%E9%9D%A2.svg` 对应 `封面.svg`。",
-          "通过 `<img>` 或 `<source>` 的 `srcset` 引用的项目外本地图片也会带上。它们的尺寸或像素密度描述会保留，源文件不变。",
-          "只复制项目外的图片、视频、音频、字体和 CSS 文件。其他外部文件，如脚本、Lottie `.json` 或 `.pdf`，会被跳过并报警告说明名称；把它们搬进项目目录即可带上。上传前，`publish` 会列出将从项目外复制的每个文件，包括项目仅链接的文件，所以你能看到是什么离开了电脑。",
+          "| 接收方需要 | 发送 |\n| - | - |\n| 要观看或上传的视频 | 渲染出的 MP4、WebM 或 MOV |\n| 审阅视频的浏览器链接 | 视频审阅链接 |\n| 继续编辑的能力 | 源项目和它的素材 |",
+          "要创建视频审阅链接，先登录，然后在项目目录运行以下命令并选择谁可以打开链接（脚本可按 [CLI 分享参考](https://hyperframes.heygen.com/packages/cli.md#share) 显式传入受众）：",
+          "`hyperframes publish` 对新项目已弃用，但既有已发布链接仍可访问。要更新已有链接的项目，请先登录并运行 `npx hyperframes publish --update <url-or-id>`。",
+          "用相对路径引用的本地视频海报（如 `../shared/poster.png`）或 `<img>` / `<source>` 的 `srcset` 引用的项目外本地图片，在你批准后可被复制进已发布项目；百分号编码路径同样支持，且源文件不变。仅复制图片、视频、音频、字体与 CSS 文件；脚本、Lottie `.json` 或 `.pdf` 等其他外部文件会跳过并警告。",
+          "未经你确认，项目目录外的任何文件都不会被上传。上传前 `publish` 会列出所有外部文件（含仅链接的文件）并询问是否上传（默认否）；选择「是」会记在用户配置目录（`~/.hyperframes/outside-files.json`），而非项目内。使用 `--yes` 或非交互环境时外部文件默认跳过；如需跳过询问直接上传，可传入 `--include-outside-files`。",
           "分享源之前，先去掉秘密，并确认每个带上的媒体文件都可以分享。告诉审阅者你需要哪种反馈：故事、视觉、时间、事实，还是最终批准。",
         ],
         codeBlocks: [
           {
-            code: "npx hyperframes publish",
+            code: "npx hyperframes share",
             file: "bash",
           },
         ],
@@ -623,7 +623,8 @@ const CONTENT: Record<string, DocContent> = {
         paras: [
           "用 `hyperframes preview` 打开项目，然后点 **Export** 旁边的 **Share**。若有提示，选 **Sign in**。也可以在终端运行 `hyperframes auth login`，再回到 Studio。分享会在浏览器登录后或回到面板时自动重连。凭证留在本地 CLI 进程中。如果在终端切换账号，先重载 Studio 或从面板登录再重试。",
           "选择工作区和谁能访问项目，然后选 **Create share link**。Studio 会在渲染和上传项目前先保存未提交的编辑。五个免费共享项目额度与桌面端和 CLI 共用。工作区用量来自服务器；已注册的重发不需要额外名额。",
-          "项目文件可用时一并带上。面板会报告上次 Studio 上传是带了文件还是只有视频。如果附文件失败，重试上传，或明确选择 **Retry with video only**。",
+          "在 Studio 创建链接、上传新版本、修改谁可打开审阅或开关链接之前，都会先请用户确认并列出审阅名称与访问范围。项目目录会在 `.hyperframes/review.json` 中记录关联的审阅，因此他人发来的文件夹可能已绑定对方审阅；若确认弹窗显示的不是你分享的审阅，请取消。",
+          "仅当你勾选 **Include editable project files** 时才会附带项目文件。面板会报告上次 Studio 上传是带了文件还是只有视频。如果附文件失败，重试上传，或明确选择 **Retry with video only**。",
           "视频就绪后选 **Copy link**。本地编辑不会自动替换已分享视频：**Update shared version** 会把保存的项目上传到同一审阅页。改访问权限是单独的 **Save access** 动作。**Turn link off** 保留项目和评论；更新视频会让关掉的链接保持关闭。关掉链接不会释放共享项目名额。",
           "分享还没完时可以关掉分享面板，但本地 Studio 服务器要保持运行。重开面板可恢复进度，连接中断后用 **Refresh**。**Manage sharing** 打开网页里的邀请和所有者设置。已有发布项目 URL 继续单独打开。",
           "本地分享桥只在同源回环地址的 Studio 页可用。它不暴露 CLI 凭证，也不接受其他项目路径。与本地预览一样，只打开你信任脚本的项目。",

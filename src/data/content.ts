@@ -37,7 +37,7 @@ export interface Manifesto {
 
 export const badges = [
   { label: "LICENSE", value: "APACHE-2.0" },
-  { label: "RUNTIME", value: "NODE ≥ 22" },
+  { label: "RUNTIME", value: "NODE ≥ 22.19" },
   { label: "OUTPUT", value: "DETERMINISTIC MP4" },
   { label: "AGENTS", value: "9 SKILLS" },
 ];
@@ -271,10 +271,9 @@ export const stackRows: StackRow[] = [
     role: "把通用 Web 文档所缺失的视频生产模式教给编程智能体",
   },
   {
-    component: "Studio",
+    component: "浏览器编辑器 (hyperframes preview)",
     status: "已可用，持续演进",
-    role: "用于预览与编辑合成的浏览器界面，另有 macOS / Windows / Linux 桌面应用",
-    link: "https://hyperframes.studio/studio",
+    role: "在浏览器中预览与编辑合成：画布、时间线、关键帧",
   },
   {
     component: "AWS Lambda 渲染",
@@ -284,7 +283,7 @@ export const stackRows: StackRow[] = [
   {
     component: "hyperframes.studio",
     status: "已可用",
-    role: "用于预览、迭代、分享与渲染 HTML 原生视频项目的社区演练场",
+    role: "面向 macOS、Windows 与 Linux 的 HyperFrames Studio 应用、订阅方案与社区",
     link: "https://hyperframes.studio/",
   },
   {

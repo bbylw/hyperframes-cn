@@ -774,6 +774,56 @@ const CONTENT: Record<string, DocContent> = {
         id: "composition-contract",
       },
       {
+        h: "`invalid_data_duration`",
+        p: "",
+        paras: [
+          "**Error。** `data-duration` 的值不是合法的秒数，导致片段实际时长与所写不一致。",
+          '**修复：** 使用纯数字秒数，例如 `data-duration="2"`。',
+        ],
+        codeBlocks: [],
+        id: "invalid_data_duration",
+      },
+      {
+        h: "`invalid_data_track_index`",
+        p: "",
+        paras: [
+          "**Error。** `data-track-index` 的值不是整数，导致片段落到轨道 0 而非所写轨道。",
+          '**修复：** 使用整数，例如 `data-track-index="1"`。',
+        ],
+        codeBlocks: [],
+        id: "invalid_data_track_index",
+      },
+      {
+        h: "`three_d_layer_far_larger_than_stage`",
+        p: "",
+        paras: [
+          "**Warning。** 带 3D 变换（`rotateX`、`rotateY`、`translateZ`、`perspective()` 等）的元素面积超过舞台面积的 4 倍。3D 变换层几乎会被完整绘制而不仅限于舞台内区域，会占用大量不可见像素的 GPU 显存，在编辑器预览中甚至可能让编辑器面板变白。",
+          "**修复：** 将元素尺寸限制在镜头可见范围内，或在舞台大小的元素上使用平铺背景。",
+        ],
+        codeBlocks: [],
+        id: "three_d_layer_far_larger_than_stage",
+      },
+      {
+        h: "`html_read_unlike_browser`",
+        p: "",
+        paras: [
+          "**Error。** 文件包含浏览器与 HyperFrames HTML 解析器理解不一致的标记（例如 `<svg>` 或 `<math>` 内的 `title`、`style`、`script`、`textarea` 或 `xmp` 中出现标签或注释）。预览、渲染与编辑都会拒绝该文件。",
+          "**修复：** 在报错指出的元素中只保留纯文本，不要包含标签或注释。",
+        ],
+        codeBlocks: [],
+        id: "html_read_unlike_browser",
+      },
+      {
+        h: "`linked_files_not_checked`",
+        p: "",
+        paras: [
+          "**Warning。** 文件链接的样式表与脚本总大小超过单页上限（64 MB），lint 停止继续读取。超出上限的文件不会被检查，且当被跳过的脚本可能包含时间线注册表时不会报告 `missing_timeline_registry`。",
+          "**修复：** 每个文件只链接一次，不要把大体积数据放进外链样式表或脚本中。",
+        ],
+        codeBlocks: [],
+        id: "linked_files_not_checked",
+      },
+      {
         h: "`invalid_composition_variables_declaration`",
         p: "",
         paras: [

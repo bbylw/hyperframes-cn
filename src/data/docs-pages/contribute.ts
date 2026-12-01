@@ -2,7 +2,7 @@ import type { DocContent } from "../docs";
 
 const CONTENT: Record<string, DocContent> = {
   "guide-auth": {
-    lede: "你可以在无账号的情况下本地创建与渲染。无提供方密钥时，语音与音乐可退回本地引擎。想玩 HeyGen 语音与音乐、托管云渲染、托管 MCP，或拥有将来可更新的已发布项目时，再登录。",
+    lede: "你可以在无账号的情况下本地创建与渲染。无提供方密钥时，语音与音乐可退回本地引擎。想使用 HeyGen 语音与音乐、托管云渲染、托管 MCP，或创建视频审阅链接时，再登录。",
     sections: [
       {
         h: "登录",
@@ -82,14 +82,14 @@ const CONTENT: Record<string, DocContent> = {
         id: "working-offline",
       },
       {
-        h: "无账号发布",
+        h: "分享视频以供审阅",
         p: "",
         paras: [
-          "`npx hyperframes publish` 可在未登录时使用。它上传项目并打印含认领 token 的 URL。打开该 URL，在网页应用中认证以认领项目。",
-          "想让 CLI 立即拥有项目、用 `--update` 更新同一 URL，或发布到共享空间 `--space` 时，请先用 `npx hyperframes auth login` 登录再发布。",
+          "先运行 `npx hyperframes auth login` 登录，再在项目目录中运行 `npx hyperframes share` 并选择谁可以打开审阅链接。",
+          "**已有已发布项目**：`publish` 对新项目已弃用。如果你此前在未登录状态下发布过项目，打开认领 URL 并登录即可认领；要更新既有发布项目，请登录 CLI 后运行 `npx hyperframes publish --update <url-or-id>`。",
         ],
         codeBlocks: [],
-        id: "publishing-without-an-account",
+        id: "share-a-video-for-review",
       },
       {
         h: "环境变量",

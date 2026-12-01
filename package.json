@@ -11,7 +11,7 @@
     "fmt": "vp fmt src scripts index.html package.json vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json",
     "fmt:check": "vp fmt --check src scripts index.html package.json vite.config.ts tsconfig.json tsconfig.app.json tsconfig.node.json",
     "preview": "vp preview",
-    "serve": "bun run scripts/serve.ts"
+    "serve": "node scripts/serve.ts"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.0",
@@ -20,7 +20,6 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.4",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -29,14 +28,18 @@
     "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
     "vite-plus": "1.6.0"
   },
-  "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0"
+  "engines": {
+    "node": ">=26"
   },
   "devEngines": {
     "packageManager": {
-      "name": "bun",
-      "version": "1.4.4",
+      "name": "pnpm",
+      "version": "12.25.1",
       "onFail": "download"
     }
-  }
+  },
+  "engines": {
+    "node": ">=26"
+  },
+  "packageManager": "pnpm@12.25.1"
 }

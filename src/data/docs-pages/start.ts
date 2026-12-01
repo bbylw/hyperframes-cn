@@ -53,8 +53,10 @@ const CONTENT: Record<string, DocContent> = {
         h: "在 Studio 应用程序中",
         p: "",
         paras: [
-          "最简单的方法：应用程序在实时预览旁边运行你的代理，然后你可以通过打字、指向或绘图来更改视频。适用于 Mac（Apple Silicon 或 Intel）、Windows（包括 Arm 上的 Windows）和 Linux。",
-          "**1.下载并安装** [下载 Studio 应用](https://hyperframes.studio/studio/download?src=docs-quickstart)，打开它，并使用免费的 HeyGen 帐户登录。 [安装 Studio 应用程序](https://hyperframes.heygen.com/studio-app.md) 包含每个系统的步骤。",
+          "[card] [在浏览器中打开 HyperFrames Studio](https://hyperframes.studio/agent?src=docs-quickstart-top) 免费，直接在浏览器中使用。使用免费 HeyGen 账号登录即可开始制作视频。",
+          "[card] [下载 HyperFrames Studio 桌面应用](https://hyperframes.studio/studio/download?src=docs-quickstart-top) 免费支持 Mac、Windows 与 Linux，链接会自动为你选择对应安装包。",
+          "最简单的方法：[HyperFrames Studio 应用](https://hyperframes.studio/studio) 在实时预览旁边运行你的智能体，你可以通过打字、点选或涂画来修改视频。适用于 Mac（Apple Silicon 或 Intel）、Windows（包括 Arm 上的 Windows）和 Linux。",
+          "**1. 下载并安装** [下载 Studio 应用](https://hyperframes.studio/studio/download?src=docs-quickstart)，打开它，并使用免费的 HeyGen 帐户登录。 [安装 Studio 应用程序](https://hyperframes.heygen.com/studio-app.md) 包含每个系统的步骤。",
           "**2.索取视频** 在 **制作一些东西** 中输入你想要的内容并发送。弗莱米问了几个问题，展示了故事板，然后制作了影片。",
           "**3.改变它** 在聊天中要求更改，或指向图片。 [在应用程序中制作你的第一个视频](https://hyperframes.heygen.com/studio-app/first-video.md) 介绍了它。",
           "[card] [练习：简介](https://hyperframes.heygen.com/lessons/the-brief) 20 分钟的免费课程，包含短片、测验和尝试简介。简介是目标、目标对象、两到四个细节以及引号中的确切单词。",

@@ -623,11 +623,22 @@ const CONTENT: Record<string, DocContent> = {
         id: "use-the-skills-in-ibm-bob",
       },
       {
+        h: "智能体如何运行 CLI",
+        p: "",
+        paras: [
+          "在 [HyperFrames Studio 应用](https://hyperframes.studio/studio) 中无需任何安装：所有 skills 均已内置。",
+          "在本地编程智能体中，skills 会让智能体通过随附的启动器 `hyperframes/scripts/plugin-cli.mjs` 从你的项目目录启动 CLI。启动器会在你的主目录中运行 npm，因此项目里的 `package.json`、`node_modules` 或 `.npmrc` 无法偷换执行程序——这在打开他人发来的项目时尤为重要。",
+          "独立安装的 skills 默认运行最新发布的 CLI；插件安装则运行插件锁定的版本。若独立工作流需要特定版本，智能体可在 CLI 命令前向启动器传入 `--cli-version latest` 或 `--cli-version <exact-version>`（支持预发布版本）。启动器会拒绝低于最低安全基线（当前为 `0.9.80`）的版本。智能体仅在你明确点名时才会运行项目自身的 npm scripts。",
+        ],
+        codeBlocks: [],
+        id: "how-the-agent-runs-the-cli",
+      },
+      {
         h: "技能涵盖哪些内容",
         p: "",
         paras: [
-          "直索制片；`/hyperframes` 携约参（片、事、动、观、声、评、字、叠）。",
-          "|技能|它涵盖什么 |\n| - | - |\n| `/hyperframes` |首先阅读有关制作、编辑、动画或渲染视频、动态图形、字幕或叠加层的任何请求。保存渲染合同和工作循环，并指向格式、动作、外观、字幕、整部电影和故事板的参考。 |\n| `/hyperframes` | CLI 的工作：脚手架、检查、查看帧、编辑时间线、预览、本地或云端渲染、发布、项目历史记录。 |\n| `/hyperframes-cli` |大约 450 个现成的块和组件作为可编辑源安装：过渡、叠加、标题、动力学类型、标题、图表、地图、3D、摄像机移动。 |\n| `/hyperframes-registry` |音乐、音效、图像、图标、徽标、画外音、头像和生成的视频、文字记录、剪纸、颜色等级和外观，使用 HeyGen 或免费的本地工具；混合放置的音频。 |\n| `/media-use` |将任何视频文件重建为可编辑的 HyperFrames 项目（动态图形、说话的头像、真人动作、AI 生成的镜头），并与原始文件逐帧检查。HyperFrames专业版。 |\n| `/reverse-any-video` |使用五种经过验证的风格之一制作关于你的主题的新剧集：拼贴解释器、金融解释器、动画科学解释器、3D 品牌解释器、3D 真实犯罪。HyperFrames专业版。 |\n| `/style-sampling` | Figma 文件或框架：将资产、品牌标记、组件和故事板框架渲染为重建的运动。 |\n| `/figma` |演示文稿、宣传材料或互动材料。输出是可导航的甲板，而不是渲染的 MP4。 |\n| `/slideshow` |将现有视频代码或素材引入 HyperFrames（首先是 Remotion；还有 Motion Canvas、Lottie、Three.js、canvas、其他工具的渲染），逐帧进行验证。 |",
+          "直接提出你想做的视频即可；`/hyperframes` 承载了核心契约与参考文档（成片、分镜、动效、视觉、音频、字幕、叠层）。",
+          "| 技能 | 适用场景 |\n| - | - |\n| `/hyperframes` | **优先阅读**：用于任何制作、编辑、动画或渲染视频、动态图形、字幕或叠层的请求，承载渲染契约与工作闭环。 |\n| `/hyperframes-cli` | 按任务使用 CLI：脚手架、检查、查看帧、编辑时间线、预览、本地或云端渲染、分享、项目历史。 |\n| `/hyperframes-registry` | 约 450 个以可编辑源码安装的现成块与组件：转场、叠层、标题、动态字体、字幕、图表、地图、3D、镜头运动。 |\n| `/media-use` | 获取或制作音乐、音效、图片、图标、Logo、配音、数字人、生成视频、转录、抠像与调色（支持 HeyGen 或免费本地工具），并完成混音。 |\n| `/reverse-any-video` | 将任意视频文件重建为可编辑的 HyperFrames 工程（动态图形、口播、实拍、AI 生成素材），并与原片逐帧校验。 |\n| `/style-sampling` | 用五种成熟风格制作新一期节目：拼贴解说、财经解说、动画科学解说、3D 品牌解说、3D 真实犯罪。 |\n| `/figma` | 引入 Figma 文件或画板：渲染素材、品牌令牌、组件与分镜帧重建动效。 |\n| `/slideshow` | 演示文稿、路演 deck 或交互式 deck。输出为可导航的 deck，而非 MP4。 |\n| `/remotion-to-hyperframes` | 将既有视频代码或素材迁移至 HyperFrames（优先 Remotion，也支持 Motion Canvas、Lottie、Three.js、canvas 等），逐帧校验。 |",
           "你可以直接命名技能，但无需记住名称即可启动。",
         ],
         codeBlocks: [],
