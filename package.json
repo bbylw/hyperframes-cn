@@ -28,9 +28,6 @@
     "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
     "vite-plus": "1.6.0"
   },
-  "engines": {
-    "node": ">=26"
-  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
